@@ -15,7 +15,8 @@
 #   2. Symlinks its skills/ into ~/.agents/skills/multivac   (open-standard location;
 #      OpenCode V2 discovers global skills here automatically)
 #   3. Adds the skills path to ~/.config/opencode/opencode.json (backup first)
-#   4. Links bin/mvac and tools/sentencefmt.py into ~/.local/bin
+#   4. Merges config/opencode-permissions.json into the same config (backup first)
+#   5. Links bin/mvac and tools/sentencefmt.py into ~/.local/bin
 #
 set -euo pipefail
 
@@ -35,6 +36,7 @@ AGENTS_SKILLS_DIR="$HOME/.agents/skills"
 SKILLS_LINK="$AGENTS_SKILLS_DIR/multivac"
 OPENCODE_DIR="$HOME/.config/opencode"
 OPENCODE_CONFIG="$OPENCODE_DIR/opencode.json"
+OPENCODE_POLICY="$MULTIVAC_HOME/config/opencode-permissions.json"
 
 log()   { printf '  \033[1;32m==>\033[0m %s\n' "$*"; }
 warn()  { printf '  \033[1;33m->>\033[0m %s\n' "$*"; }
@@ -191,11 +193,70 @@ JSON
     fi
 }
 
+merge_opencode_permissions() {
+    # Seed the shared V2 permission policy. Keep rules the user already has.
+    if [ ! -f "$OPENCODE_POLICY" ]; then
+        warn "Permission policy not found at $OPENCODE_POLICY"
+        return 0
+    fi
+    if ! jq -e . "$OPENCODE_POLICY" >/dev/null 2>&1; then
+        warn "Permission policy is not valid JSON: $OPENCODE_POLICY"
+        return 0
+    fi
+    if [ -f "$OPENCODE_CONFIG" ] \
+       && jq -e 'has("permission")' "$OPENCODE_CONFIG" >/dev/null 2>&1; then
+        warn "Found deprecated V1 'permission' block in $OPENCODE_CONFIG"
+        warn "Permission policy was not merged. Migrate the block to V2 'permissions' first."
+        return 0
+    fi
+
+    mkdir -p "$OPENCODE_DIR"
+    if [ ! -f "$OPENCODE_CONFIG" ]; then
+        cat > "$OPENCODE_CONFIG" <<'JSON'
+{
+  "$schema": "https://opencode.ai/config.json"
+}
+JSON
+    fi
+
+    local path incoming tmp backup changed=0
+    while IFS= read -r path; do
+        [ -n "$path" ] || continue
+        incoming="$(jq -c --arg p "$path" '.[$p]' "$OPENCODE_POLICY")"
+        tmp="$(mktemp)"
+        jq --arg p "$path" --argjson incoming "$incoming" '
+            def merge($path; $incoming):
+                . as $root
+                | ($root | getpath($path) | if type == "array" then . else [] end) as $existing
+                | ([$incoming[] | select(. as $r | ($existing | index($r) | not))] + $existing) as $merged
+                | if $merged == $existing then $root else $root | setpath($path; $merged) end;
+            merge(($p | split(".")); $incoming)
+        ' "$OPENCODE_CONFIG" > "$tmp"
+        if cmp -s "$tmp" "$OPENCODE_CONFIG"; then
+            rm -f "$tmp"
+        else
+            if [ "$changed" = "0" ]; then
+                backup="$OPENCODE_CONFIG.backup.$(date +%Y%m%d-%H%M%S).permissions"
+                cp "$OPENCODE_CONFIG" "$backup"
+                changed=1
+            fi
+            mv "$tmp" "$OPENCODE_CONFIG"
+        fi
+    done < <(jq -r 'keys[]' "$OPENCODE_POLICY")
+
+    if [ "$changed" = "1" ]; then
+        log "Added multivac permission policy to opencode.json (backup: $backup)"
+    else
+        log "opencode.json already has the multivac permission policy"
+    fi
+}
+
 do_install() {
     check_deps
     clone_or_update
     link_skills
     merge_opencode_config
+    merge_opencode_permissions
     link_cli
     if ! have opencode; then
         warn "OpenCode is not installed. Re-run with --bootstrap, or:"
@@ -228,6 +289,46 @@ do_uninstall() {
             "$OPENCODE_CONFIG" > "$tmp"
         mv "$tmp" "$OPENCODE_CONFIG"
         log "Removed skills entry from opencode.json (backup: $backup)"
+    fi
+    if [ -f "$OPENCODE_CONFIG" ] && [ -f "$OPENCODE_POLICY" ]; then
+        local path incoming tmp backup changed=0
+        while IFS= read -r path; do
+            [ -n "$path" ] || continue
+            incoming="$(jq -c --arg p "$path" '.[$p]' "$OPENCODE_POLICY")"
+            tmp="$(mktemp)"
+            jq --arg p "$path" --argjson incoming "$incoming" '
+                def remove($path; $incoming):
+                    . as $root
+                    | ($root | getpath($path) | if type == "array" then . else [] end) as $existing
+                    | ($existing | map(select(. as $r | ($incoming | index($r) | not)))) as $kept
+                    | if $kept == $existing then $root else
+                        if ($kept | length) == 0 then
+                            $root
+                            | delpaths([$path])
+                            | (($path[0:-1]) as $parent
+                               | if ($path | length) > 1 and (getpath($parent) == {})
+                                 then delpaths([$parent]) else . end)
+                            | (($path[0:-2]) as $parent
+                               | if ($path | length) > 2 and (getpath($parent) == {})
+                                 then delpaths([$parent]) else . end)
+                        else $root | setpath($path; $kept) end
+                      end;
+                remove(($p | split(".")); $incoming)
+            ' "$OPENCODE_CONFIG" > "$tmp"
+            if cmp -s "$tmp" "$OPENCODE_CONFIG"; then
+                rm -f "$tmp"
+            else
+                if [ "$changed" = "0" ]; then
+                    backup="$OPENCODE_CONFIG.backup.$(date +%Y%m%d-%H%M%S).permissions"
+                    cp "$OPENCODE_CONFIG" "$backup"
+                    changed=1
+                fi
+                mv "$tmp" "$OPENCODE_CONFIG"
+            fi
+        done < <(jq -r 'keys[]' "$OPENCODE_POLICY")
+        if [ "$changed" = "1" ]; then
+            log "Removed multivac permission rules from opencode.json (backup: $backup)"
+        fi
     fi
     local name dst
     for name in mvac sentencefmt; do
@@ -472,6 +573,25 @@ do_doctor() {
     else
         warn "opencode config: $OPENCODE_CONFIG not found"
         ok=1
+    fi
+    if [ -f "$OPENCODE_CONFIG" ] && [ -f "$OPENCODE_POLICY" ]; then
+        local missing_rules
+        missing_rules="$(jq -r --slurpfile policy "$OPENCODE_POLICY" '
+            . as $cfg
+            | $policy[0]
+            | to_entries[]
+            | .key as $p
+            | .value[]
+            | select(. as $r | (($cfg | getpath($p | split("."))) // [] | index($r) | not))
+            | "\($p): \(.action) \(.resource) \(.effect)"
+        ' "$OPENCODE_CONFIG" 2>/dev/null)"
+        if [ -z "$missing_rules" ]; then
+            log "opencode config: multivac permission policy present"
+        else
+            warn "opencode config: permission policy incomplete"
+            printf '%s\n' "$missing_rules" | sed 's/^/      /'
+            ok=1
+        fi
     fi
     local bin_name
     for bin_name in mvac sentencefmt; do

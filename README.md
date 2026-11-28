@@ -35,7 +35,9 @@ What the installer does:
    location that OpenCode V2 discovers globally.
 3. Adds the skills path to `~/.config/opencode/opencode.json`, backing up the
    file first. Nothing existing is removed.
-4. Links the `mvac` CLI and `sentencefmt` into `~/.local/bin`.
+4. Merges `config/opencode-permissions.json` into the same config. It keeps
+   existing rules and backs up the file first.
+5. Links the `mvac` CLI and `sentencefmt` into `~/.local/bin`.
 
 Safe to re-run. Update with `./install.sh` (it pulls and re-verifies).
 Check health with `./install.sh --doctor`. Remove with
@@ -182,6 +184,7 @@ multivac/
 │       └── scripts/
 ├── knowledge/          # harvested cross-project canon
 ├── tools/              # shared command-line tools (sentencefmt)
+├── config/             # shared OpenCode V2 permission policy
 ├── docs/
 │   └── MIGRATION.md    # moving to another harness
 └── LICENSE             # MIT

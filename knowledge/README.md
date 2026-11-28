@@ -12,6 +12,7 @@ Canon owned by a single skill lives in that skill's `references/` folder.
 | [static-site-battery.md](static-site-battery.md) | Layered CI checks for Astro/Bun static sites | dave-elkins.github.io, 25x8ai.github.io |
 | [quality-gates.md](quality-gates.md) | Ratchet baselines: red day one, only move down, never suppress | clarafi-technical-review-dave, prdct-firsttry |
 | [agent-safety.md](agent-safety.md) | Commit/push authority profiles, stop-and-ask triggers, permanent IDs | prdct, AlphaTrace |
+| [tool-permissions.md](tool-permissions.md) | Allow, ask, and deny policy for OpenCode V2 tools | this session |
 | [mistake-log.md](mistake-log.md) | "We only make mistakes once" — entries to rules promotion ladder | prdct-firsttry |
 | [agent-loop-tuning.md](agent-loop-tuning.md) | Sizing tasks, escalating models, and detecting complexity spikes in autonomous agent loops | prdct-firsttry |
 | [technical-review-methodology.md](technical-review-methodology.md) | Structure for a codebase review: work streams, executive summary, claims verification, findings backlog | clarafi-analysis, clarafi-technical-review-dave |

@@ -7,6 +7,7 @@ Harvested from the prdct and AlphaTrace repos.
 An agent must know its authority before it touches git. Authority is
 granted, never assumed. Write the grant into the repo's agent instructions.
 Name the grant so the agent can cite it at session close.
+For tool-level authority, see [tool-permissions.md](tool-permissions.md).
 
 ## Context profiles
 
