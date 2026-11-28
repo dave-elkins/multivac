@@ -143,3 +143,4 @@ top-priority issue and record it in the burn-down log.
 
 - [Mistake log](mistake-log.md) — how a repeated failure becomes a gate.
 - [Prose pipeline](prose-pipeline.md) — a worked lint stack.
+- [Technical review methodology](technical-review-methodology.md) — what reviewers check for.

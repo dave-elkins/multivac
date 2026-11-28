@@ -9,8 +9,6 @@ tags: [index, okf]
 
 Generated from document frontmatter.
 Run `mvac knowledge index --write` to regenerate it.
-That command arrives with the lint script. Until then, keep this table in sync
-by hand.
 
 The append-only history is [log.md](log.md).
 Conventions live in
@@ -39,4 +37,4 @@ Conventions live in
 
 ## Analyses
 
-No analyses are filed yet. File query results in `analyses/` with `type: analysis`.
+No analyses are filed yet. File query results in `analyses/`.

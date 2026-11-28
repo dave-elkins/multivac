@@ -542,6 +542,13 @@ do_doctor() {
     if command -v git >/dev/null 2>&1; then log "git: ok"; else warn "git: MISSING"; ok=1; fi
     if command -v jq >/dev/null 2>&1; then log "jq: ok"; else warn "jq: MISSING"; ok=1; fi
     if command -v python3 >/dev/null 2>&1; then log "python3: ok"; else warn "python3: missing (ste-writing checker disabled)"; fi
+    if command -v python3 >/dev/null 2>&1 && [ -f "$MULTIVAC_HOME/skills/harvest/scripts/knowledge_lint.py" ]; then
+        if python3 "$MULTIVAC_HOME/skills/harvest/scripts/knowledge_lint.py" lint >/dev/null 2>&1; then
+            log "knowledge lint: ok"
+        else
+            warn "knowledge lint: findings (run: mvac knowledge lint)"
+        fi
+    fi
     if [ -d "$MULTIVAC_HOME/.git" ]; then
         if git -C "$MULTIVAC_HOME" remote get-url origin >/dev/null 2>&1; then
             log "clone: $MULTIVAC_HOME ($(git -C "$MULTIVAC_HOME" remote get-url origin))"

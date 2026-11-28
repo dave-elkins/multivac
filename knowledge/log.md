@@ -27,3 +27,11 @@ Historical canon keeps `sources: []`. No provenance was invented.
 The pattern comes from
 [Karpathy's gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
 and [explainx.ai's guide](https://explainx.ai/blog/karpathy-llm-wiki-pattern-agent-memory-guide-2026).
+
+## [2026-11-28] lint | Phase 2 checks and index generator
+
+Added `knowledge_lint.py` and wired `mvac knowledge lint` and
+`mvac knowledge index --write`.
+The lint checks frontmatter, links, index rows, source paths, orphan canon,
+log entries, and index drift.
+Doctor reports findings but does not fail on them.

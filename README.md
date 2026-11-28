@@ -146,6 +146,7 @@ Cross-project canon, deduplicated from the projects it was harvested from.
 The catalog is [`knowledge/index.md`](knowledge/index.md).
 The append-only history is [`knowledge/log.md`](knowledge/log.md).
 Immutable source excerpts live in `knowledge/sources/`.
+Check the layer with `mvac knowledge lint`.
 Conventions follow the Open Knowledge Format profile in
 [`knowledge-schema.md`](skills/harvest/references/knowledge-schema.md).
 Skill-owned canon stays in that skill's `references/` folder. It covers
