@@ -134,6 +134,27 @@ Name refactoring commits with these terms (e.g.,
    - `When [Concept A].[action] → [Concept B].[action]([args])`
    - `Guard [Concept A].[action] provided [condition from Concept B]`
 
+## Engine semantics (for engine builders)
+
+**Anchor rule matching to the completing action.** When a rule's `when`
+pattern matches a repeated action type (a fan-out), bind the pattern to
+the action that just completed. Do not scan history first-match-wins.
+With first-match-wins, the first occurrence binds every later
+evaluation, and matched-set idempotency suppresses the rest. Symptom:
+the second fan-out item never triggers the downstream rule. Prevent
+this with a regression test. Fan out two or more items. Assert that
+the downstream rule consumed each completion. In legible-py,
+`Matcher.match_when` takes the completing action as an `anchor`
+parameter.
+
+**`where` clauses cannot read concept state.** Do not fake a state query
+with imports. Reify the read as an action (for example,
+`Watchlist/pending`) and match its outputs in the `when` clause. Write
+cross-concept facts through sync rules (for example,
+`Watchlist/mark_resolved` fired by `Indexing/register`). A concept-side
+counter can stand in for a missing join. One concept counts resolutions
+against a round total. It reports completion in its outputs.
+
 ## Anti-hallucination clause
 
 Do not invent framework or package names. If a name does not exist in the
