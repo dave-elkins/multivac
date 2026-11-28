@@ -1,3 +1,11 @@
+---
+type: canon
+title: "Agent Safety: Commit and Push Authority"
+description: Authority profiles, stop-and-ask triggers, and permanent IDs.
+tags: [agent-safety, git, authority]
+sources: []
+---
+
 # Agent Safety: Commit and Push Authority
 
 Harvested from the prdct and AlphaTrace repos.
@@ -76,3 +84,8 @@ At session end, report four things:
 4. The exact commands you propose to run next.
 
 Then wait for approval.
+
+## Related canon
+
+- [Tool permissions](tool-permissions.md) — the tool-level form of authority.
+- [Planning artifacts](planning-artifacts.md) — the artifact gates and permanent IDs.

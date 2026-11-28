@@ -1,3 +1,11 @@
+---
+type: canon
+title: Tool permissions
+description: Allow, ask, and deny policy for OpenCode V2 tools.
+tags: [opencode, permissions]
+sources: []
+---
+
 # Tool permissions
 
 Use this canon when you grant an agent authority over tools.

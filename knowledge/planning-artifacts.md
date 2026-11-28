@@ -1,3 +1,11 @@
+---
+type: canon
+title: Planning Artifacts
+description: Artifact gates, atomic writes, and templates as the product.
+tags: [planning, artifacts]
+sources: []
+---
+
 # Planning Artifacts
 
 How an agent works from artifact files in a staged planning process:
@@ -39,3 +47,8 @@ scaffolding.
 
 prdct AGENTS.md, "How to behave in this repo". PRDCT-specific artifact
 names and ID schemes stay in that repo.
+
+## Related canon
+
+- [Agent safety](agent-safety.md) — permanent IDs and authority at handoff.
+- [Agent loop tuning](agent-loop-tuning.md) — sizing the work behind each artifact.

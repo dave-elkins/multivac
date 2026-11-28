@@ -1,3 +1,11 @@
+---
+type: canon
+title: Static Site CI Battery
+description: Layered CI checks for Astro and Bun static sites.
+tags: [ci, static-sites, astro]
+sources: []
+---
+
 # Static Site CI Battery
 
 A layered check battery for Astro static sites (Bun or Node). Harvested
@@ -124,3 +132,9 @@ const { title, subtitle = '' } = Astro.props;
   calling a page finished.
 - A static marketing or content site needs no backend, no auth, no
   database. Do not add one speculatively.
+
+## Related canon
+
+- [Quality gates](quality-gates.md) — the ratchet rule for baselines.
+- [Design tokens](design-tokens.md) — the source of truth for visual values.
+- [Prose pipeline](prose-pipeline.md) — the prose lint layer.

@@ -1,3 +1,11 @@
+---
+type: canon
+title: Prose Linting Pipeline
+description: "The four-tool prose stack: sentencefmt, markdownlint, Vale, cspell."
+tags: [prose, lint, docs]
+sources: []
+---
+
 # Prose Linting Pipeline
 
 Four tools check prose. Each tool has one job. No tool duplicates another.
@@ -324,3 +332,8 @@ Maintenance workflow:
 
 Both vocabulary files start empty. They grow on demand. This keeps the
 registries honest: every entry exists because a real failure demanded it.
+
+## Related canon
+
+- [Static site CI battery](static-site-battery.md) — where the prose hooks sit in CI.
+- [Quality gates](quality-gates.md) — the ratchet rule for lint baselines.

@@ -1,3 +1,11 @@
+---
+type: canon
+title: "Quality Gates: Ratchet Baselines"
+description: "Ratchet baselines: red on day one, only move down, never suppress."
+tags: [quality-gates, ci]
+sources: []
+---
+
 # Quality Gates: Ratchet Baselines
 
 Harvested from the clarafi-technical-review-dave and prdct-firsttry repos.
@@ -130,3 +138,8 @@ preflight before every commit. Run deep analysis before releases.
 `git commit --no-verify` is forbidden. If preflight fails, fix the cause.
 If the cause predates your change, you own it now. Fix it, or file a
 top-priority issue and record it in the burn-down log.
+
+## Related canon
+
+- [Mistake log](mistake-log.md) — how a repeated failure becomes a gate.
+- [Prose pipeline](prose-pipeline.md) — a worked lint stack.

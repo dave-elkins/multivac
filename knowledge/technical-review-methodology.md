@@ -1,3 +1,11 @@
+---
+type: canon
+title: Technical Review Methodology
+description: Structure for a review of a codebase you did not write.
+tags: [review, consulting]
+sources: []
+---
+
 # Technical Review Methodology
 
 How to structure a review of a codebase you did not write. Apply to
@@ -65,3 +73,7 @@ note the effort to answer.
 clarafi-analysis review documents, clarafi-technical-review-dave review
 packet. The client findings are engagement-specific. The structure is the
 harvest.
+
+## Related canon
+
+- [Quality gates](quality-gates.md) — the guardrails that reviews look for.

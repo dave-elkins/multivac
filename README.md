@@ -143,11 +143,14 @@ instead of vendoring copies.
 ## Knowledge
 
 Cross-project canon, deduplicated from the projects it was harvested from.
-Index in [`knowledge/README.md`](knowledge/README.md): prose linting pipeline,
-design tokens, static-site CI battery, ratchet quality gates, agent commit
-authority, mistake log policy. Deeper canon for skills lives in each skill's
-`references/` folder (concept design, Python toolchain, session protocol,
-STE rules, render recipes).
+The catalog is [`knowledge/index.md`](knowledge/index.md).
+The append-only history is [`knowledge/log.md`](knowledge/log.md).
+Immutable source excerpts live in `knowledge/sources/`.
+Conventions follow the Open Knowledge Format profile in
+[`knowledge-schema.md`](skills/harvest/references/knowledge-schema.md).
+Skill-owned canon stays in that skill's `references/` folder. It covers
+concept design, JTBD, the Python toolchain, STE rules, render recipes, and
+session close.
 
 ## Design principles
 
@@ -182,7 +185,11 @@ multivac/
 │       ├── SKILL.md
 │       ├── references/
 │       └── scripts/
-├── knowledge/          # harvested cross-project canon
+├── knowledge/          # harvested cross-project canon (OKF profile)
+│   ├── index.md        # catalog generated from frontmatter
+│   ├── log.md          # append-only operation history
+│   ├── sources/        # immutable source excerpts
+│   └── analyses/       # filed query results
 ├── tools/              # shared command-line tools (sentencefmt)
 ├── config/             # shared OpenCode V2 permission policy
 ├── docs/

@@ -1,3 +1,11 @@
+---
+type: canon
+title: Agent Loop Tuning
+description: Task sizing, model escalation, and complexity signals in autonomous loops.
+tags: [agents, planning]
+sources: []
+---
+
 # Agent Loop Tuning
 
 How to size tasks and escalate models in an autonomous agent loop. Apply
@@ -53,3 +61,8 @@ Split the task or escalate when any of these holds:
 
 prdct-firsttry `docs/chats/bead-complexity-management.md`. The bead IDs in
 that chat are repo-specific. The heuristics are the harvest.
+
+## Related canon
+
+- [Planning artifacts](planning-artifacts.md) — gates that a split task must pass.
+- [Quality gates](quality-gates.md) — the baselines that bound retries.

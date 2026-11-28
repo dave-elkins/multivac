@@ -1,3 +1,11 @@
+---
+type: canon
+title: Mistake Log Policy
+description: Mistake entries and the promotion ladder from entry to standing rule.
+tags: [mistake-log, process]
+sources: []
+---
+
 # Mistake Log Policy
 
 Harvested from the prdct-firsttry repo.
@@ -63,3 +71,7 @@ Order of strength:
 
 Keep the log in the repo at a fixed path. Keep one row per mistake. Never
 delete an entry. Old entries are the memory of the codebase.
+
+## Related canon
+
+- [Quality gates](quality-gates.md) — the strongest form of prevention.

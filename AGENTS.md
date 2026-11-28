@@ -8,8 +8,9 @@ across all coding and writing projects.
 - `skills/` — thin `SKILL.md` entry points. Each skill folder carries its own
   `references/` and `scripts/`.
 - `knowledge/` — thick canonical knowledge harvested from projects. See
-  `knowledge/README.md` for the index. Some canon lives inside a skill's
-  `references/` when that skill owns the topic.
+  `knowledge/index.md` for the catalog and `knowledge/log.md` for history.
+  Conventions live in `skills/harvest/references/knowledge-schema.md`.
+  Some canon lives inside a skill's `references/` when that skill owns the topic.
 - `bin/mvac` — the CLI. Thin wrappers over git with conventions added.
   Never reimplement what git already does.
 - `tools/` — shared command-line tools (`sentencefmt`). One canonical copy,

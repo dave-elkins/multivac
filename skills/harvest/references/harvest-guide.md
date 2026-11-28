@@ -2,23 +2,25 @@
 
 Where knowledge lives in multivac, and how to add it.
 
-## Placement map
+## Placement
 
-| The lesson is... | It goes... |
-| --- | --- |
-| Owned by one skill's topic (concept rules, Python toolchain, STE rules, render recipes, session protocol) | Into that skill's `references/` file. Update the canon, not the entry point. |
-| Cross-cutting process canon (quality gates, agent authority, mistake log, prose pipeline, design tokens, static-site battery) | Into `knowledge/<topic>.md` at the repo root. |
-| A repeatable task the agent should discover by description | A new skill folder: thin `SKILL.md` + `references/`. |
-| A deterministic check | A `scripts/` file inside the owning skill. |
-| A shared command-line tool useful in several projects | `tools/` in this repo, linked into `~/.local/bin` by the installer, and exposed as an `mvac` subcommand when it fits. |
-
-Skill canon lives inside each skill's `references/` so every skill folder is
+Decide placement with
+[knowledge-schema.md](knowledge-schema.md).
+Skill canon lives inside each skill's `references/`. Every skill folder stays
 self-contained and portable on its own. `knowledge/` holds canon no single
 skill owns.
 
 ## Knowledge file template
 
 ```markdown
+---
+type: canon
+title: <Topic>
+description: <One line. The index uses it.>
+tags: [<tag>, <tag>]
+sources: []
+---
+
 # <Topic>
 
 <One paragraph: what this is and when to apply it.>
@@ -28,10 +30,16 @@ skill owns.
 <The content. Simplified Technical English:
 short sentences, active voice, one instruction per sentence.>
 
+## Related canon
+
+- Links to canon that this rule depends on.
+
 ## Provenance
 
 <Which projects or sources this was harvested from.>
 ```
+
+See [knowledge-schema.md](knowledge-schema.md) for the full field list.
 
 ## Before you write
 

@@ -1,3 +1,11 @@
+---
+type: canon
+title: Design Tokens Pattern
+description: Tokens over literals. CSS custom properties are the source of truth.
+tags: [css, design-system]
+sources: []
+---
+
 # Design Tokens Pattern
 
 A token is a named design decision: a color, a font, a width, a radius.
@@ -88,3 +96,7 @@ internal parts use `__` (`card__body`).
 5. Do links show a visible `:focus-visible` outline?
 6. Does it look right at small widths?
 7. Did the full check battery pass?
+
+## Related canon
+
+- [Static site CI battery](static-site-battery.md) — the checks that enforce the token rules.
